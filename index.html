@@ -697,6 +697,8 @@ a{color:inherit}
     var body=new URLSearchParams({source:source,name:name,phone:fmtTel(tel),car:car,agree:'동의'});
     fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:body})
       .then(function(){box.className='form-msg ok';box.textContent='상담 신청이 접수되었습니다. 24시간 이내에 연락드리겠습니다.';form.reset();showDone(name);
+        /* 네이버 광고 전환: 상담 신청 완료 (위·아래 폼 공통, 접수 성공 시점) */
+        try{NAVER_LEAD();}catch(e){}
         /* GA4 이벤트: 간편 상담 신청 완료 (접수 성공 시점에 1회) */
         if(source==='간편 상담 신청(위)'&&typeof gtag==='function'){gtag('event','generate_lead',{form_name:'easy_consult'})}})
       .catch(function(){box.className='form-msg err';box.textContent='접수에 실패했습니다. 잠시 후 다시 시도하시거나 010-5708-0412로 전화해 주세요.'})
@@ -736,6 +738,29 @@ a{color:inherit}
     send('최저가 견적(아래)',name,tel,car,document.getElementById('qHp').value,qForm.querySelector('.submit'),qMsg,qForm);
   });
 })();
+</script>
+
+<!-- 네이버 광고 공통 스크립트 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "s_4abdf1fe7191";
+if (!_nasa) var _nasa = {};
+if (window.wcs) {
+  wcs.inflow();
+  wcs_do(_nasa);
+}
+</script>
+
+<!-- 네이버 광고 전환: 상담 신청 완료 -->
+<script type="text/javascript">
+function NAVER_LEAD() {
+  if (window.wcs) {
+    var _conv = {};
+    _conv.type = 'lead';
+    wcs.trans(_conv);
+  }
+}
 </script>
 
 </body></html>
